@@ -1,0 +1,60 @@
+@host = http://localhost:5210
+@apiKey = clave-de-desarrollo-cambiar-en-produccion
+
+### Crear usuario (POST)
+POST {{host}}/api/users
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nombre": "Ana López",
+  "email": "ana@correo.com",
+  "departamento": "Ventas",
+  "fechaNacimiento": "1995-04-12"
+}
+
+### Listar usuarios (GET)
+GET {{host}}/api/users
+X-Api-Key: {{apiKey}}
+
+### Filtrar por departamento (GET)
+GET {{host}}/api/users?departamento=Ventas&activo=true
+X-Api-Key: {{apiKey}}
+
+### Obtener por id (GET)
+GET {{host}}/api/users/1
+X-Api-Key: {{apiKey}}
+
+### Actualizar (PUT)
+PUT {{host}}/api/users/1
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nombre": "Ana Actualizada",
+  "email": "ana@correo.com",
+  "departamento": "Operaciones",
+  "fechaNacimiento": "1995-04-12",
+  "activo": false
+}
+
+### Eliminar (DELETE)
+DELETE {{host}}/api/users/1
+X-Api-Key: {{apiKey}}
+
+### Validación: datos inválidos devuelve 400
+POST {{host}}/api/users
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "email": "correo-invalido",
+  "fechaNacimiento": "2020-01-01"
+}
+
+### Autenticación: sin clave devuelve 401
+GET {{host}}/api/users
+
+### Salud (público)
+GET {{host}}/health
